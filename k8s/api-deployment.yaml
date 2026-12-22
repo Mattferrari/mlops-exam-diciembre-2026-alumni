@@ -16,8 +16,8 @@ spec:
     spec:
       containers:
       - name: mlops-exam-api
-        image: [placeholder]
+        image: gcr.io/project-12fab0a3-e080-4387-b2d/mlops-exam-api:latest
         ports:
         - name: metrics
-          containerPort: [placeholder] 
+          containerPort: 5500
 
