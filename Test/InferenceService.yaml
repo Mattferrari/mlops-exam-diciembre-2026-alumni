@@ -10,13 +10,18 @@ spec:
       args:
         - --model_id=mi-org/gemma-2b-finetuned
         - --backend=huggingface
-        - --dtype=float16
-        - --max_model_len=8192
+        - --dtype=float32  # cambio
+        - --max_model_len=2048  # cambio
+      env:  # cambio
+        - name: HF_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: hf-secret
+              key: hf_api_token
       resources:
         limits:
           cpu: "4"
-          memory: "4Gi"
-          nvidia.com/gpu: "1"
+          memory: "12Gi"  # cambio (y eliminada la linea nvidia.com/gpu)
         requests:
           cpu: "2"
-          memory: "4Gi"
+          memory: "10Gi"  # cambio
